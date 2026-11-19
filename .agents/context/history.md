@@ -6,6 +6,12 @@
 
 ## Recent Changes
 
+### 2026-11-19 — DAM-405 SCA re-verification post Fase 1 (complete, PASA)
+
+- Re-audit on `feature/update-dependencies-security` with node 24.22.1 (volta; shell default is 22): `pnpm audit` 0 vulns exit 0; floors resolved (undici 7.30.1, fast-uri 4.2.3, source-map-js 1.2.2, mocker 4.1.12 single); `pnpm outdated` shows only excluded majors/holds plus new minor drift since Fase 1 (biome 2.6.8, vite 8.3.8, playwright 1.65.1, plugin-react 6.3.0, oxlint 1.94.0, react-icons 2.0.346, user-event 14.6.12) recorded as accepted risk.
+- Cycle `.agents/cycles/2026-11-19-dam-405-sca-reverify/` (scope/plan/review PASA, verification-only, zero repo files changed). Linear DAM-405 → Done with evidence comment.
+- Lesson: `pnpm outdated` exits nonzero when entries exist — cite the table, not the exit code.
+
 ### 2026-09-21 — Version bump 2.3.0 (complete)
 
 - Minor bump: Cycle B (fixed layout + auto-load copy) + dep refresh since 2.2.0.
