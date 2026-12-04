@@ -30,6 +30,14 @@ describe("Dockerfile", () => {
 		);
 	});
 
+	it("pins pnpm by major version (no floating global install)", () => {
+		expect(dockerfile).toMatch(/^ARG PNPM_VERSION=/m);
+		// global ARG is not in scope inside stages: each pnpm stage re-declares it
+		expect(dockerfile.match(/^ARG PNPM_VERSION/gm)).toHaveLength(3);
+		expect(dockerfile).toMatch(/npm install -g pnpm@\$\{PNPM_VERSION\}/);
+		expect(dockerfile).not.toMatch(/npm install -g pnpm$/m);
+	});
+
 	it("production stage runs as non-root user", () => {
 		const productionStage = dockerfile.split(/^FROM.*AS production/m)[1];
 		expect(productionStage).toMatch(/^USER nginx$/m);

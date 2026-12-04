@@ -1,8 +1,10 @@
 # Use the official Node.js LTS Alpine image as a base
 ARG NODE_VERSION=24-alpine
+ARG PNPM_VERSION=11
 
 # Stage 1: Development Environment
 FROM node:${NODE_VERSION}@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS development
+ARG PNPM_VERSION
 
 # Set working directory first
 WORKDIR /app
@@ -10,7 +12,7 @@ WORKDIR /app
 # Create the app directory and change ownership to the 'node' user
 # THEN install pnpm globally. Do this as root.
 RUN mkdir -p /app && chown -R node:node /app && \
-    npm install -g pnpm
+    npm install -g pnpm@${PNPM_VERSION}
 
 # Switch to the existing non-root user from the base image
 USER node
@@ -43,6 +45,7 @@ CMD ["pnpm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 # Stage 2: Build Environment
 FROM node:${NODE_VERSION}@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS builder
+ARG PNPM_VERSION
 
 # Set working directory first
 WORKDIR /app
@@ -50,7 +53,7 @@ WORKDIR /app
 # Create the app directory and change ownership to the 'node' user
 # THEN install pnpm globally. Do this as root.
 RUN mkdir -p /app && chown -R node:node /app && \
-    npm install -g pnpm
+    npm install -g pnpm@${PNPM_VERSION}
 
 # Switch to the existing non-root user from the base image
 USER node
