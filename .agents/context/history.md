@@ -6,6 +6,13 @@
 
 ## Recent Changes
 
+### 2026-12-04 — Barrido final 409→416 completo (6/6 Done, criterio LTS)
+
+- Orden ejecutado con rama propia por tarea (sin IDs en nombres) + finish a `develop` tras cada gate: vitest-5-major, jsdom-30-major, fluent-975, dependabot-docker, pnpm-docker-pin. DAM-416 solo evaluación, sin rama.
+- Criterio LTS del usuario: todo en líneas estables (nada prerelease); Node se queda en 24-LTS (Docker, .nvmrc, volta) aunque 26 corre la suite en verde; pnpm pineado al major 11 en Docker.
+- Incidencias: minimumReleaseAge frenó undici 8.14.1 (del día) → 8.14.0; ARG global no entra en stages (redeclarar); Fluent 9.75 exigió react-motion ^9.16.6 (pin viejo roto).
+- Lineal: DAM-409/410/413/414/415/416 Done con evidencia. Proyecto sin pendientes.
+
 ### 2026-12-04 — git flow finish: feature/update-dependencies-security → develop
 
 - `git flow feature finish`: 16 commits mergeados a `develop` (`ff5b597`), rama local eliminada, árbol limpio. Sin push (pendiente del usuario).
