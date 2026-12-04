@@ -6,6 +6,12 @@
 
 ## Recent Changes
 
+### 2026-12-04 — Majors cubiertos 4/4 (jest-dom 7, lint-staged 17, commitlint 21, TS 7)
+
+- H1 aprobado; un bump por commit con gate completo cada uno. jest-dom 7.0.1 (peer dom 10.4.1 ✓), lint-staged →17.6.3 (node/git/yaml ✓), commitlint 21.3.0 x2 (hook por exit code ✓), TS 7.0.2 (tsconfig sin cambios, tsc 0 a la primera).
+- Cada gate: 370/370 (Node 24), tsc 0, oxlint limpio, build ok, audit 0. `pnpm outdated` final: solo fluent-hold, jest-dom 8, types/node 26, vitest/jsdom/coverage majors. Los 8 PRs abiertos quedan cubiertos.
+- Commits: chore(deps) x4 (jest-dom, lint-staged, commitlint, typescript). Sin push.
+
 ### 2026-12-04 — Review + fixes (PASA tras NO PASA, 4 commits)
 
 - Review del lote minors+OG: suite 370/370 en Node 24 ✅ (en Node 26 falla por `localStorage` experimental que oculta el de jsdom — entorno, no diff); build 282 ms ✅ con batería dist (og:image + `dist/og/` ambos assets ✅); `pnpm audit` 0 ✅.
