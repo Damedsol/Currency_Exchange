@@ -6,6 +6,11 @@
 
 ## Recent Changes
 
+### 2026-12-04 — git flow finish: feature/update-dependencies-security → develop
+
+- `git flow feature finish`: 16 commits mergeados a `develop` (`ff5b597`), rama local eliminada, árbol limpio. Sin push (pendiente del usuario).
+- La rama cubrió los 8 PRs abiertos + 24 alertas Dependabot (verificable al pushear). Siguientes: push, PR a main, cierre de #32/#33/#34 y rebase de #36.
+
 ### 2026-12-04 — Majors cubiertos 4/4 (jest-dom 7, lint-staged 17, commitlint 21, TS 7)
 
 - H1 aprobado; un bump por commit con gate completo cada uno. jest-dom 7.0.1 (peer dom 10.4.1 ✓), lint-staged →17.6.3 (node/git/yaml ✓), commitlint 21.3.0 x2 (hook por exit code ✓), TS 7.0.2 (tsconfig sin cambios, tsc 0 a la primera).
