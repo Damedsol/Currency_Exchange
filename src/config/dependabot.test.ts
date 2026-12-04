@@ -34,21 +34,9 @@ describe(".github/dependabot.yml", () => {
 		expect(dependabotConfig).toMatch(/open-pull-requests-limit:\s*\d+/);
 	});
 
-	it("ignores undici major bumps (8.x breaks jsdom 29 wrap-handler.js)", () => {
-		expect(dependabotConfig).toMatch(
-			/dependency-name:\s*["']?undici["']?[\s\S]*?versions:\s*\[[^\]]*>=8\.0\.0/,
-		);
-	});
-
-	it("ignores nanoid major bumps (postcss 8.5.x requires ^3.3.16)", () => {
+	it("keeps the nanoid major ignore (postcss 8.5.x requires ^3.3.16)", () => {
 		expect(dependabotConfig).toMatch(
 			/dependency-name:\s*["']?nanoid["']?[\s\S]*?versions:\s*\[[^\]]*>=4\.0\.0/,
-		);
-	});
-
-	it("ignores @fluentui/react-motion bumps (pinned for jsdom compatibility)", () => {
-		expect(dependabotConfig).toMatch(
-			/dependency-name:\s*["']?@fluentui\/react-motion["']?[\s\S]*?versions:\s*\[[^\]]*>=9\.16\.0/,
 		);
 	});
 
@@ -57,6 +45,18 @@ describe(".github/dependabot.yml", () => {
 		expect(dependabotConfig).toMatch(
 			/update-types:\s*\[[^\]]*["']?minor["']?[^\]]*["']?patch["']?[^\]]*\]/,
 		);
+	});
+
+	it("configures the docker ecosystem for base-image digest updates", () => {
+		expect(dependabotConfig).toMatch(/package-ecosystem:\s*["']?docker["']?/);
+	});
+
+	it("does not ignore undici 8.x (now our line via jsdom 30)", () => {
+		expect(dependabotConfig).not.toMatch(/versions:\s*\[[^\]]*>=8\.0\.0/);
+	});
+
+	it("does not ignore react-motion 9.16+ (unpinned with Fluent 9.75)", () => {
+		expect(dependabotConfig).not.toMatch(/versions:\s*\[[^\]]*>=9\.16\.0/);
 	});
 
 	it("documents every ignore rule with a comment (R5)", () => {
