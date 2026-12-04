@@ -20,7 +20,7 @@ registries:
 minimumReleaseAge: 2880 # 2 days (2*24*60 min)
 catalog:
   "@biomejs/biome": "^2.6.9"
-  "@fluentui/react-components": "9.74.1" # hold: 9.74.7 pulls react-tabster 9.26.17 (dropped "node" CJS condition) -> tabster createTabster SyntaxError under vitest
+  "@fluentui/react-components": "^9.75.3" # was 9.74.1 hold (tabster node-CJS); verifying on jsdom 30
   "@fluentui/react-icons": "^2.0.347"
   react: "^19.3.1"
   react-dom: "^19.3.1"
@@ -56,4 +56,4 @@ catalog:
   "undici": "^8.14.0" # 8.x: required by jsdom >=30 (was ^7.29.1 for jsdom 29)
   "yaml": "^2.8.3" # 2.x: security floor (was an exact pin)
   "source-map-js": ">=1.2.2 <2.0.0" # 1.x: GHSA-68fv/2mgg/jv7q fixed in >=1.2.2 (via jsdom css-tree + postcss)
-  "@fluentui/react-motion": "9.15.0" # pin: jsdom 29-era compat hold (Dependabot ignores >=9.16.0); revisit on jsdom 30 soak
+  "@fluentui/react-motion": "^9.16.6" # was 9.15.0 jsdom-29 hold; 9.75.x requires ^9.16.6
