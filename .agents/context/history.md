@@ -6,6 +6,24 @@
 
 ## Recent Changes
 
+### 2026-12-04 — Review + fixes (PASA tras NO PASA, 4 commits)
+
+- Review del lote minors+OG: suite 370/370 en Node 24 ✅ (en Node 26 falla por `localStorage` experimental que oculta el de jsdom — entorno, no diff); build 282 ms ✅ con batería dist (og:image + `dist/og/` ambos assets ✅); `pnpm audit` 0 ✅.
+- NO PASA inicial con 2 pendientes: P1 formato biome en `og.test.ts` (mío) → `biome check --write`; P2 oxlint 1.96.0 estrena `unicorn/no-useless-length-check` sobre `FreeCurrency.ts:119` intacto (1.90.0 limpio vía dlx = rojo del bump, no del código) → quitado el `if` redundante (idéntico comportamiento, cubierto por 30 tests) en vez de retener la herramienta.
+- Re-review: oxlint limpio, biome limpio en tocados, suite 370/370, tsc + filenames verdes → PASA. Commits: chore(deps) + feat(seo) + fix(lint) + docs(agents), con H3 del usuario.
+
+### 2026-12-04 — Minors applied + OG wired (complete, no commit)
+
+- Catalog bumps (user-approved): biome 2.6.4→2.6.9 (+`biome.json` $schema), fluent-icons 2.0.345→2.0.347, user-event 14.6.8→14.6.14, types/react 19.3.0→19.3.3, playwright+test 1.64.1→1.65.2, plugin-react 6.1.2→6.3.1, oxlint 1.90.0→1.96.0, vite 8.3.5→8.4.1. Holds kept (fluent-components 9.74.1, commitlint 20, all majors). `pnpm outdated` now lists only holds+majors.
+- OG integrated: `index.html` gains description + og:* (image `/og/og-currencyexchange.webp`, 1200×630, alt) + twitter large-image card; new contract `src/config/og.test.ts` (3 tests, TDD RED 2 failed → GREEN). Targeted gate: og+indexHtml+favicon 11/11 ✅.
+- `pnpm audit` 0 vulns re-verified after bump; filenames clean; `public/og/` + `og.test.ts` untracked (staged on user decision to commit).
+
+### 2026-12-04 — Dependency review: audit clean, no bump without approval (complete, no commit)
+
+- `pnpm audit` 0 vulns; `pnpm outdated` 10 safe same-major minors (biome 2.6.4→2.6.9, fluent-icons 2.0.345→2.0.347, user-event 14.6.8→14.6.14, types/react 19.3.0→19.3.3, playwright 1.64.1→1.65.2, plugin-react 6.1.2→6.3.1, oxlint 1.90.0→1.96.0, vite 8.3.5→8.4.1, fluent-components 9.74.1→9.75.3 HELD, commitlint 20→21 major HELD). Majors out of scope (vitest 5, jsdom 31, TS 7, types/node 26, lint-staged 17, jest-dom 8). No `pnpm up` executed — AGENTS.md requires explicit approval for dep updates.
+- Eliminated untracked cycle `.agents/cycles/2026-11-19-dam-407-dockerpins/` (scope/plan/review PASA, verification-only, zero repo changes) per user request, without commit. `git status` now shows only `?? public/og/`.
+- `public/og/` (og-currencyexchange.avif/webp) kept as-is: unreferenced (no og:* meta in `index.html`, grep clean). Wiring OG tags would be a new change — left as pending decision, not integrated silently.
+
 ### 2026-11-19 — DAM-406 minimumReleaseAge 2 días consolidado (complete, PASA)
 
 - Verificación pura en `feature/update-dependencies-security` con node 24.22.1: grep línea 20 → 2880, `config get` → 2880, `install --lockfile-only` exit 0 (`Already up to date`) con lockfile sin diff. Valor heredado de Fase 1, cero cambios en el repo.
