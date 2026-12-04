@@ -33,7 +33,7 @@ catalog:
   husky: "^9.1.0"
   lint-staged: "^17.5.1"
   oxlint: "^1.96.0"
-  typescript: "^6.0.0"
+  typescript: "^7.0.2"
   vite: "^8.4.1"
   vitest: "^4.1.12"
   "@vitest/coverage-v8": "^4.1.12"
