@@ -34,6 +34,7 @@ dist-ssr
 
 # Test coverage and artifacts
 coverage/
+.vitest/
 e2e/test-results/
 playwright-report/
 test-results/
