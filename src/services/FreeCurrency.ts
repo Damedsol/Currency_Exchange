@@ -116,19 +116,17 @@ export async function fetchCurrencies(
 
 		// Validate required fields for at least one currency entry
 		const entries = Object.entries(currencies);
-		if (entries.length > 0) {
-			for (const [code, meta] of entries) {
-				if (
-					!meta ||
-					typeof meta.symbol !== "string" ||
-					typeof meta.code !== "string" ||
-					typeof meta.decimal_digits !== "number"
-				) {
-					console.error(
-						`Invalid currency metadata for ${code}: missing required fields.`,
-					);
-					return null;
-				}
+		for (const [code, meta] of entries) {
+			if (
+				!meta ||
+				typeof meta.symbol !== "string" ||
+				typeof meta.code !== "string" ||
+				typeof meta.decimal_digits !== "number"
+			) {
+				console.error(
+					`Invalid currency metadata for ${code}: missing required fields.`,
+				);
+				return null;
 			}
 		}
 
