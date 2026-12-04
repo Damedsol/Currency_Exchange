@@ -6,6 +6,11 @@
 
 ## Recent Changes
 
+### 2026-12-04 — Release 2.4.0 (minor: deps majors + OG + Docker)
+
+- Cambios desde 2.3.0: 9 minors, TS 7, vitest 5, jsdom 30 + undici 8, Fluent 9.75, jest-dom 7, lint-staged 17, commitlint 21, OG/Twitter, dependabot-docker, pnpm pin 12, minimumReleaseAge 2d. Suite 372 + e2e 38.
+- `git flow release finish 2.4.0`: tag `v2.4.0`, merges a `main` + `develop`. Sin push.
+
 ### 2026-12-04 — Barrido final 409→416 completo (6/6 Done, criterio LTS)
 
 - Orden ejecutado con rama propia por tarea (sin IDs en nombres) + finish a `develop` tras cada gate: vitest-5-major, jsdom-30-major, fluent-975, dependabot-docker, pnpm-docker-pin. DAM-416 solo evaluación, sin rama.
