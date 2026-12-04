@@ -26,7 +26,7 @@ describe("Dockerfile", () => {
 
 	it("production stage uses unprivileged nginx image pinned by digest", () => {
 		expect(dockerfile).toMatch(
-			/FROM nginxinc\/nginx-unprivileged:alpine@sha256:[0-9a-f]{64} AS production/,
+			/FROM nginxinc\/nginx-unprivileged:stable-alpine@sha256:[0-9a-f]{64} AS production/,
 		);
 	});
 
