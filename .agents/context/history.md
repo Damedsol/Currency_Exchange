@@ -6,6 +6,58 @@
 
 ## Recent Changes
 
+### 2026-12-04 — Release 2.4.0 (minor: deps majors + OG + Docker)
+
+- Cambios desde 2.3.0: 9 minors, TS 7, vitest 5, jsdom 30 + undici 8, Fluent 9.75, jest-dom 7, lint-staged 17, commitlint 21, OG/Twitter, dependabot-docker, pnpm pin 12, minimumReleaseAge 2d. Suite 372 + e2e 38.
+- `git flow release finish 2.4.0`: tag `v2.4.0`, merges a `main` + `develop`. Sin push.
+
+### 2026-12-04 — Barrido final 409→416 completo (6/6 Done, criterio LTS)
+
+- Orden ejecutado con rama propia por tarea (sin IDs en nombres) + finish a `develop` tras cada gate: vitest-5-major, jsdom-30-major, fluent-975, dependabot-docker, pnpm-docker-pin. DAM-416 solo evaluación, sin rama.
+- Criterio LTS del usuario: todo en líneas estables (nada prerelease); Node se queda en 24-LTS (Docker, .nvmrc, volta) aunque 26 corre la suite en verde; pnpm pineado al major 11 en Docker.
+- Incidencias: minimumReleaseAge frenó undici 8.14.1 (del día) → 8.14.0; ARG global no entra en stages (redeclarar); Fluent 9.75 exigió react-motion ^9.16.6 (pin viejo roto).
+- Lineal: DAM-409/410/413/414/415/416 Done con evidencia. Proyecto sin pendientes.
+
+### 2026-12-04 — git flow finish: feature/update-dependencies-security → develop
+
+- `git flow feature finish`: 16 commits mergeados a `develop` (`ff5b597`), rama local eliminada, árbol limpio. Sin push (pendiente del usuario).
+- La rama cubrió los 8 PRs abiertos + 24 alertas Dependabot (verificable al pushear). Siguientes: push, PR a main, cierre de #32/#33/#34 y rebase de #36.
+
+### 2026-12-04 — Majors cubiertos 4/4 (jest-dom 7, lint-staged 17, commitlint 21, TS 7)
+
+- H1 aprobado; un bump por commit con gate completo cada uno. jest-dom 7.0.1 (peer dom 10.4.1 ✓), lint-staged →17.6.3 (node/git/yaml ✓), commitlint 21.3.0 x2 (hook por exit code ✓), TS 7.0.2 (tsconfig sin cambios, tsc 0 a la primera).
+- Cada gate: 370/370 (Node 24), tsc 0, oxlint limpio, build ok, audit 0. `pnpm outdated` final: solo fluent-hold, jest-dom 8, types/node 26, vitest/jsdom/coverage majors. Los 8 PRs abiertos quedan cubiertos.
+- Commits: chore(deps) x4 (jest-dom, lint-staged, commitlint, typescript). Sin push.
+
+### 2026-12-04 — Review + fixes (PASA tras NO PASA, 4 commits)
+
+- Review del lote minors+OG: suite 370/370 en Node 24 ✅ (en Node 26 falla por `localStorage` experimental que oculta el de jsdom — entorno, no diff); build 282 ms ✅ con batería dist (og:image + `dist/og/` ambos assets ✅); `pnpm audit` 0 ✅.
+- NO PASA inicial con 2 pendientes: P1 formato biome en `og.test.ts` (mío) → `biome check --write`; P2 oxlint 1.96.0 estrena `unicorn/no-useless-length-check` sobre `FreeCurrency.ts:119` intacto (1.90.0 limpio vía dlx = rojo del bump, no del código) → quitado el `if` redundante (idéntico comportamiento, cubierto por 30 tests) en vez de retener la herramienta.
+- Re-review: oxlint limpio, biome limpio en tocados, suite 370/370, tsc + filenames verdes → PASA. Commits: chore(deps) + feat(seo) + fix(lint) + docs(agents), con H3 del usuario.
+
+### 2026-12-04 — Minors applied + OG wired (complete, no commit)
+
+- Catalog bumps (user-approved): biome 2.6.4→2.6.9 (+`biome.json` $schema), fluent-icons 2.0.345→2.0.347, user-event 14.6.8→14.6.14, types/react 19.3.0→19.3.3, playwright+test 1.64.1→1.65.2, plugin-react 6.1.2→6.3.1, oxlint 1.90.0→1.96.0, vite 8.3.5→8.4.1. Holds kept (fluent-components 9.74.1, commitlint 20, all majors). `pnpm outdated` now lists only holds+majors.
+- OG integrated: `index.html` gains description + og:* (image `/og/og-currencyexchange.webp`, 1200×630, alt) + twitter large-image card; new contract `src/config/og.test.ts` (3 tests, TDD RED 2 failed → GREEN). Targeted gate: og+indexHtml+favicon 11/11 ✅.
+- `pnpm audit` 0 vulns re-verified after bump; filenames clean; `public/og/` + `og.test.ts` untracked (staged on user decision to commit).
+
+### 2026-12-04 — Dependency review: audit clean, no bump without approval (complete, no commit)
+
+- `pnpm audit` 0 vulns; `pnpm outdated` 10 safe same-major minors (biome 2.6.4→2.6.9, fluent-icons 2.0.345→2.0.347, user-event 14.6.8→14.6.14, types/react 19.3.0→19.3.3, playwright 1.64.1→1.65.2, plugin-react 6.1.2→6.3.1, oxlint 1.90.0→1.96.0, vite 8.3.5→8.4.1, fluent-components 9.74.1→9.75.3 HELD, commitlint 20→21 major HELD). Majors out of scope (vitest 5, jsdom 31, TS 7, types/node 26, lint-staged 17, jest-dom 8). No `pnpm up` executed — AGENTS.md requires explicit approval for dep updates.
+- Eliminated untracked cycle `.agents/cycles/2026-11-19-dam-407-dockerpins/` (scope/plan/review PASA, verification-only, zero repo changes) per user request, without commit. `git status` now shows only `?? public/og/`.
+- `public/og/` (og-currencyexchange.avif/webp) kept as-is: unreferenced (no og:* meta in `index.html`, grep clean). Wiring OG tags would be a new change — left as pending decision, not integrated silently.
+
+### 2026-11-19 — DAM-406 minimumReleaseAge 2 días consolidado (complete, PASA)
+
+- Verificación pura en `feature/update-dependencies-security` con node 24.22.1: grep línea 20 → 2880, `config get` → 2880, `install --lockfile-only` exit 0 (`Already up to date`) con lockfile sin diff. Valor heredado de Fase 1, cero cambios en el repo.
+- Cycle `.agents/cycles/2026-11-19-dam-406-minimumreleaseage/` (scope/plan/review PASA). Linear DAM-406 → Done con evidencia.
+
+### 2026-11-19 — DAM-405 SCA re-verification post Fase 1 (complete, PASA)
+
+- Re-audit on `feature/update-dependencies-security` with node 24.22.1 (volta; shell default is 22): `pnpm audit` 0 vulns exit 0; floors resolved (undici 7.30.1, fast-uri 4.2.3, source-map-js 1.2.2, mocker 4.1.12 single); `pnpm outdated` shows only excluded majors/holds plus new minor drift since Fase 1 (biome 2.6.8, vite 8.3.8, playwright 1.65.1, plugin-react 6.3.0, oxlint 1.94.0, react-icons 2.0.346, user-event 14.6.12) recorded as accepted risk.
+- Cycle `.agents/cycles/2026-11-19-dam-405-sca-reverify/` (scope/plan/review PASA, verification-only, zero repo files changed). Linear DAM-405 → Done with evidence comment.
+- Lesson: `pnpm outdated` exits nonzero when entries exist — cite the table, not the exit code.
+
 ### 2026-09-21 — Version bump 2.3.0 (complete)
 
 - Minor bump: Cycle B (fixed layout + auto-load copy) + dep refresh since 2.2.0.
@@ -176,3 +228,5 @@
 - **2026-07-30 — Dependabot alerts (js-yaml/fast-uri/postcss)** fixed via overrides; **pre-publication audit**: replaced 16 corrupt WOFF2 fonts, CSP delegated to nginx header, gated `console.log` behind `import.meta.env.DEV`, `ErrorBoundary.componentDidCatch`, `.nvmrc` Node 24, `SECURITY.md`.
 - **2026-08-13 — Footer + custom filename checker + neon "CEX" favicon:** removed ls-lint for `scripts/check-filenames.mjs`; footer attribution component.
 - **2026-08-17 — License consistency** (SPDX `CC-BY-4.0`, `THIRD-PARTY-LICENSES.md`), **favicon "CEX"→"EX"**, **security audit + API key → `sessionStorage`** (7 CVEs fixed via overrides; `>=` with `resolutionMode: highest` can jump majors — prefer `^`), **reviewer round 2** (E2E sync, purged orphan `node_modules` packages, removed inert overrides, fixed stale comments).
+- **2026-11-02 — Audit CVE/GHSA Fase 1 + minimumReleaseAge 2 días:** `pnpm audit` 33→0 vulns (undici 7.29.1, fast-uri 4.2.3, source-map-js 1.2.2, mocker 4.1.12, vite 8.3.5); catalog bumps same-major (react 19.3.1, biome 2.6.4, playwright 1.64.1, oxlint 1.90.0, vitest 4.1.12); `minimumReleaseAge: 7200→2880`. Majors excluidos (vitest 5, jsdom 30, TS 7, commitlint 21, jest-dom 7, types/node 26, lint-staged 17, fluent 9.75). Suite: 367 tests, tsc/oxlint/filenames/build exit 0. Lección: shell trae node 22, usar node 24.22.1 (volta) para install.
+- **2026-11-02 — Docker refresh + nginx a stable:** `Dockerfile` node ×2 → `@8a32c8cf…` (v24.22.2/npm 11.19.1/alpine 3.24.3), nginx `alpine` (mainline 1.31.7) → `stable-alpine@f5116ed4…` (1.30.6 verificado en contenedor); `dockerfile.test.ts:29` regex a `stable-alpine`. `docker build` builder+production exit 0, 367 tests verdes. Lección: `lts-alpine` hoy = node 26 (proyecto se queda en 24); verificar rama nginx (`stable-` vs mainline) vía Hub API + `docker run`.

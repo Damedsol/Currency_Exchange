@@ -26,8 +26,16 @@ describe("Dockerfile", () => {
 
 	it("production stage uses unprivileged nginx image pinned by digest", () => {
 		expect(dockerfile).toMatch(
-			/FROM nginxinc\/nginx-unprivileged:alpine@sha256:[0-9a-f]{64} AS production/,
+			/FROM nginxinc\/nginx-unprivileged:stable-alpine@sha256:[0-9a-f]{64} AS production/,
 		);
+	});
+
+	it("pins pnpm by major version (no floating global install)", () => {
+		expect(dockerfile).toMatch(/^ARG PNPM_VERSION=/m);
+		// global ARG is not in scope inside stages: each pnpm stage re-declares it
+		expect(dockerfile.match(/^ARG PNPM_VERSION/gm)).toHaveLength(3);
+		expect(dockerfile).toMatch(/npm install -g pnpm@\$\{PNPM_VERSION\}/);
+		expect(dockerfile).not.toMatch(/npm install -g pnpm$/m);
 	});
 
 	it("production stage runs as non-root user", () => {
