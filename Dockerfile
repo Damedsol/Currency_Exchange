@@ -1,6 +1,6 @@
 # Use the official Node.js LTS Alpine image as a base
 ARG NODE_VERSION=24-alpine
-ARG PNPM_VERSION=11
+ARG PNPM_VERSION=12
 
 # Stage 1: Development Environment
 FROM node:${NODE_VERSION}@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS development
