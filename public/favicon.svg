@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Currency Exchange (EX)</title>
+  <!-- Neon-code cyberpunk-flat: neon lime (#b9f27c) on dark (#0d1117), no gradients, no shadows -->
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="#0d1117" stroke="#b9f27c" stroke-opacity="0.55" stroke-width="1.5"/>
+  <g fill="none" stroke="#b9f27c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- E -->
+    <path d="M 28 21 H 17 V 43 H 28 M 17 32 H 25"/>
+    <!-- X -->
+    <path d="M 47 21 L 36 43 M 36 21 L 47 43"/>
+  </g>
+</svg>
