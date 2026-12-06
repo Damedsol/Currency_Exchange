@@ -19,7 +19,7 @@ registries:
   default: https://registry.npmjs.org/
 minimumReleaseAge: 2880 # 2 days (2*24*60 min)
 catalog:
-  "@biomejs/biome": "^2.6.9"
+  "@biomejs/biome": "^2.6.10"
   "@fluentui/react-components": "^9.75.3" # was 9.74.1 hold (tabster node-CJS); verifying on jsdom 30
   "@fluentui/react-icons": "^2.0.347"
   react: "^19.3.1"
