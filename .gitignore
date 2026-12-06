@@ -44,3 +44,5 @@ test-results/
 .agents/.state/
 
 .deepsec
+# Deploy image bundles (docker save output, never commit)
+*.tar
