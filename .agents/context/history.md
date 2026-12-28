@@ -6,6 +6,16 @@
 
 ## Recent Changes
 
+### 2026-12-28 — DAM-603 Volta + Node 24 LTS + pnpm 12.31.0
+
+- Rama `feature/dam-603-fijar-volta-con-node-lts-y-pnpm-en-currency` desde `develop`; DAM-603 movido a `In Progress` (DAM-467 sigue en `In Progress`, WIP=1 excepcion por orden explicita).
+- `package.json`: `volta { node: 24.24.0, pnpm: 12.31.0 }`, `packageManager: pnpm@12.31.0`, `engines.pnpm >=12.31.0` (node `>=24.0.0` intacto por el digest node 24 del Dockerfile). `pnpm-lock.yaml` regenerado con `packageManagerDependencies` (requerido por pnpm 12 para `--frozen-lockfile`).
+- `README.md` y `AGENTS.md` alineados con el pin; nuevo contract test `src/config/toolchain.test.ts` (4 tests).
+- Criterio LTS confirmado en historia (2026-12-04): Node se queda en 24-LTS aunque 26 corre la suite. Fuentes oficiales 2026-12-28: nodejs.org/dist/index.json (24.24.0 Krypton LTS) y registry.npmjs.org/pnpm/latest (12.31.0).
+- Gates bajo `volta run --node 24.24.0 -- pnpm ...`: frozen 0, lint 0, biome check 0, typecheck 0, test 0 (38 ficheros / 376 tests), build 0. `pnpm audit` reporta 3 vulns preexistentes (parse5, es-toolkit, semver; alcance de DAM-467).
+- Lecciones: `pnpm exec` elimina `~/.volta/bin` del PATH, asi que `pnpm exec node -v` resuelve otro Node si hay uno inyectado en PATH (en este host 26.15.1) o falla en shell limpio; usar `volta run --node <pin> -- pnpm ...` para medir gates bajo el pin volcado. Declarar `packageManager` con pnpm 12 obliga a incluir `packageManagerDependencies` en el lockfile para `--frozen-lockfile`.
+- Reviewer (`review.md`): PASA (H2 verificado por orden humana), 4 tests KEEP / 0 REMOVE, letalidad probada por mutacion en scratch; rama renombrada a `feature/pin-volta-node-lts-and-pnpm` (sin ID, en ingles, SHA `463691a` intacto). DAM-603 cerrada en `Review` -> `Done` con salvedad O-1 documentada (criterio 2 verificado bajo `volta run`).
+
 ### 2026-12-04 — Release 2.4.0 (minor: deps majors + OG + Docker)
 
 - Cambios desde 2.3.0: 9 minors, TS 7, vitest 5, jsdom 30 + undici 8, Fluent 9.75, jest-dom 7, lint-staged 17, commitlint 21, OG/Twitter, dependabot-docker, pnpm pin 12, minimumReleaseAge 2d. Suite 372 + e2e 38.
