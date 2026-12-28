@@ -58,7 +58,7 @@ A modern, responsive web application for real-time currency conversion built wit
 Follow these steps to deploy your local development environment quickly:
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (v24 or higher) and [PNPM](https://pnpm.io/) (v11 or higher) installed on your machine.
+Make sure you have [Node.js](https://nodejs.org/) (v24.24.0 LTS via [Volta](https://volta.sh/)) and [PNPM](https://pnpm.io/) (12.31.0) available; entering the repository activates both pins automatically.
 
 ### Local Development Setup
 

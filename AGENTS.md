@@ -12,7 +12,7 @@ This is a modern currency conversion and exchange project ("currencyExchange") o
 - **Core Linter:** Oxlint (no ESLint).
 - **Formatter & Imports Organizer:** Biome (no Prettier).
 - **File Consistency Linter:** Custom `scripts/check-filenames.mjs` (Node, zero deps).
-- **Runtime Environment:** Node.js >= 24 and pnpm >= 11 (using pnpm catalogs/workspaces).
+- **Runtime Environment:** Node.js 24.24.0 LTS and pnpm 12.31.0 pinned via Volta (`engines`: node >= 24, pnpm >= 12.31.0; using pnpm catalogs/workspaces).
 
 ## 🧠 Knowledge Management (.agents/context/)
 
