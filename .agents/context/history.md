@@ -6,6 +6,14 @@
 
 ## Recent Changes
 
+### 2026-12-29 — Security override floors for three dev advisories
+
+- Rama `feature/security-override-floors` desde `develop` (sin ID de Linear en el nombre); ADR-004 aplicado con floors acotados a su major en `pnpm-workspace.yaml`: `semver >=7.8.6 <8.0.0`, `parse5 >=8.1.1 <9.0.0`, `es-toolkit >=1.53.1 <2.0.0`.
+- Resuelto en `pnpm-lock.yaml`: semver 7.8.6, parse5 8.1.1, es-toolkit 1.54.0 (todos dev, fixes de GHSA-rfgr-cjwv-66j6, GHSA-wp8c-jm64-5g84 y GHSA-mc5p-3gj7-h877). `src/config/overrides.test.ts` ampliado con los 3 overrides y floors en el guard de regresion.
+- Gates: `pnpm audit` full y `--prod` a 0; OSV 370/370 sin advisories; `--frozen-lockfile` 0; suite 376/376; typecheck, oxlint, biome, check-filenames y build 0; hooks de commit (lint-staged, typecheck, commitlint) en verde.
+- Entorno: el shim de Volta 2.0.2 devuelve `Exec format error` (os error 8) al invocar pnpm en este shell; los commits se lanzaron anteponiendo el pnpm 12.31.0 funcional de `/home/david/.hermes/tools/pnpm-12.15.0-linux-x64` en PATH, sin `--no-verify`.
+- Commit: 548ca99.
+
 ### 2026-12-28 — DAM-603 Volta + Node 24 LTS + pnpm 12.31.0
 
 - Rama `feature/dam-603-fijar-volta-con-node-lts-y-pnpm-en-currency` desde `develop`; DAM-603 movido a `In Progress` (DAM-467 sigue en `In Progress`, WIP=1 excepcion por orden explicita).
