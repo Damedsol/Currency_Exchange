@@ -1,5 +1,7 @@
 # Plan — DAM-406 Consolidar minimumReleaseAge 2 días (ronda 1/3)
 
+H1 aprobado históricamente por el humano → APROBADO (registro migrado a estructura canónica).
+
 ## Intención (3-5 líneas)
 Verificar que el delay supply-chain de 2 días está declarado, efectivo y operativo sin cambiar nada. El valor 2880 ya vive en `pnpm-workspace.yaml:20` desde Fase 1; el ciclo confirma declaración (grep), efectividad (config get) y operatividad (install --lockfile-only) y lo anota en DAM-406.
 

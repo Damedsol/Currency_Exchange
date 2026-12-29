@@ -1,15 +1,15 @@
 # Currency Exchange 💱
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-2.4.0-blue.svg)](https://github.com/Damedsol/currencyExchange)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.2.6-blue?logo=react)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-8.0.16-646CFF?logo=vite)](https://vitejs.dev/)
-[![FluentUI](https://img.shields.io/badge/FluentUI-9.74.1-blue?logo=microsoft)](https://developer.microsoft.com/en-us/fluentui)
+[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/Damedsol/currencyExchange)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19.3.1-blue?logo=react)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?logo=vite)](https://vitejs.dev/)
+[![FluentUI](https://img.shields.io/badge/FluentUI-9.75.3-blue?logo=microsoft)](https://developer.microsoft.com/en-us/fluentui)
 [![Coverage](https://img.shields.io/badge/coverage-98%25-brightgreen)](https://img.shields.io/badge/coverage-98%25-brightgreen)
 [![Docker](https://img.shields.io/badge/Docker-Enabled-2496ED?logo=docker)](https://www.docker.com/)
-[![PNPM](https://img.shields.io/badge/PNPM-11.15.0-orange?logo=pnpm)](https://pnpm.io/)
-[![Node.js](https://img.shields.io/badge/Node.js-LTS-green?logo=node.js)](https://nodejs.org/)
+[![PNPM](https://img.shields.io/badge/PNPM-12.31.0-orange?logo=pnpm)](https://pnpm.io/)
+[![Node.js](https://img.shields.io/badge/Node.js-24%20LTS-green?logo=node.js)](https://nodejs.org/)
 
 A modern, responsive web application for real-time currency conversion built with React 19, TypeScript, and Microsoft Fluent UI. The app integrates with the [Free Currency API](https://freecurrencyapi.com/) to provide accurate, up-to-date exchange rates for over 160 international currencies.
 
@@ -40,16 +40,17 @@ A modern, responsive web application for real-time currency conversion built wit
 
 | Component / Layer | Version | Purpose |
 | :--- | :--- | :--- |
-| **React** | v19.2.6 | Frontend core library (concurrent features) |
-| **TypeScript** | v6.0.3 | Static typing and modern JS support |
-| **Vite** | v8.0.16 | Fast build tool and development server |
-| **Fluent UI React** | v9.74.1 | Microsoft's modern component-based design system |
-| **PNPM** | v11.15.0 | Fast, disk space efficient package manager |
-| **Oxlint** | LATEST | Blazing-fast static linter (Rust-powered) |
-| **Biome** | LATEST | Blazing-fast formatting and import organization (Rust-powered) |
-| **Filename Checker** | LATEST | Custom `scripts/check-filenames.mjs` (replaces ls-lint) |
+| **React** | 19.3.1 | Frontend core library (concurrent features) |
+| **TypeScript** | 7.0.2 | Static typing and modern JS support |
+| **Vite** | 8.4.1 | Fast build tool and development server |
+| **Fluent UI React** | 9.75.3 | Microsoft's modern component-based design system |
+| **Node.js / PNPM (Volta)** | 24.24.0 LTS / 12.31.0 | Pinned runtime and package manager (`package.json`) |
+| **Oxlint** | 1.96.0 | Blazing-fast static linter (Rust-powered) |
+| **Biome** | 2.6.9 | Blazing-fast formatting and import organization (Rust-powered) |
+| **Vitest / Playwright** | 5.1.2 / 1.65.2 | Unit (376 tests) and E2E suites |
+| **Filename Checker** | local | Custom `scripts/check-filenames.mjs` (replaces ls-lint) |
 | **Docker & Compose** | v3.8+ | Containerized local development & production orchestration |
-| **Nginx** | alpine | Production web server with hardening, gzip, and SPA routing |
+| **Nginx** | `stable-alpine` (digest-pinned) | Production web server with hardening, gzip, and SPA routing |
 
 ---
 
@@ -58,7 +59,7 @@ A modern, responsive web application for real-time currency conversion built wit
 Follow these steps to deploy your local development environment quickly:
 
 ### Prerequisites
-Make sure you have [Node.js](https://nodejs.org/) (v24 or higher) and [PNPM](https://pnpm.io/) (v11 or higher) installed on your machine.
+Make sure you have [Node.js](https://nodejs.org/) (v24.24.0 LTS via [Volta](https://volta.sh/)) and [PNPM](https://pnpm.io/) (12.31.0) available; entering the repository activates both pins automatically.
 
 ### Local Development Setup
 
@@ -74,16 +75,30 @@ Make sure you have [Node.js](https://nodejs.org/) (v24 or higher) and [PNPM](htt
    cp .env.example .env.development
    ```
 
-3. **Install Dependencies:**
+3. **Install Dependencies (also activates git hooks):**
    ```bash
-   pnpm install
+   pnpm install   # runs prepare -> sh .githooks/setup.sh (core.hooksPath=.githooks)
    ```
+   Manual activation after cloning: `sh .githooks/setup.sh`.
 
 4. **Start the Development Server:**
    ```bash
    pnpm dev
    ```
    Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Gates y hooks
+
+| Gate | Comando | Momento |
+| :--- | :--- | :--- |
+| Formato y lint rápido | `pnpm format:check` + `pnpm lint:ci` | pre-commit (staged, re-añade al índice) |
+| Tipos y tests | `pnpm typecheck` + `pnpm test` | `pnpm qa` en pre-push |
+| Secretos | `gitleaks protect --staged` / `gitleaks detect` | pre-commit si está instalado, obligatorio en pre-push |
+| Auditoría | `pnpm audit` (full y `--prod`) | pre-push |
+
+Los gates viven en `.githooks/` (no hay CI/CD en GitHub). `Renovate` (`renovate.json`)
+aplica actualizaciones semanales de npm sin prereleases y `gitleaks` debe estar
+instalado en local para pushear.
 
 ---
 
@@ -202,11 +217,20 @@ Our production [nginx.conf](nginx.conf) unifies performance and security policie
 
 ---
 
+## 📦 Release 2.5.0
+
+- **Toolchain:** Node 24.24.0 LTS and pnpm 12.31.0 pinned via Volta (`package.json`, lockfile).
+- **Supply chain:** major-bounded security override floors for `semver`, `parse5` and `es-toolkit`; `pnpm audit` (full and `--prod`) and OSV sweep at 0 advisories.
+- **Local gates:** `.githooks/` replaces Husky; `pnpm qa` groups format, lint, typecheck and tests (376 passing); `pre-push` enforces `gitleaks`, `pnpm qa` and `pnpm audit`. No CI/CD in GitHub.
+- **Agent memory:** `.agents/` migrated to the canonical stack layout (`PROJECT.md`, `HISTORY.md`, `adr/`, `cycles/`, `skills/`; ADR-006 supersedes ADR-002).
+
+---
+
 ## 📚 Documentation
 - **[Docker Usage Guide](docs/docker-usage.md)**: Deep dive into the containerized environment setup.
 - **[Security Policy](SECURITY.md)**: How to report vulnerabilities.
 - **[AGENTS.md](AGENTS.md)**: Coding standards and agent behavior profile.
-- **[.agents/context/](.agents/context/)**: Stable project context and change history (project memory).
+- **[.agents/PROJECT.md](.agents/PROJECT.md)** and **[.agents/HISTORY.md](.agents/HISTORY.md)**: Stable project definition and change history (canonical agent memory).
 - **[LICENSE.md](LICENSE.md)**: Details about Creative Commons CC BY 4.0 policies.
 - **[THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md)**: Licenses of bundled fonts and dependencies.
 

@@ -1,5 +1,7 @@
 # Plan — DAM-405 Re-verificación SCA 0 vulnerabilidades post Fase 1 (ronda 1/3)
 
+H1 aprobado históricamente por el humano → APROBADO (registro migrado a estructura canónica).
+
 ## Intención (3-5 líneas)
 Re-verify Fase 1 (2026-11-02 audit-update: 33→0 vulns) on the current tree without changing deps. Confirm `pnpm audit` is clean, map the four floored transitives to resolved versions, and confirm `pnpm outdated` shows only excluded majors/holds. Evidence goes to DAM-405 as accepted-risk note.
 

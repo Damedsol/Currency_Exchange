@@ -1,7 +1,7 @@
 {
 	"name": "currencyexchange",
 	"private": true,
-	"version": "2.4.2",
+	"version": "2.5.0",
 	"author": {
 		"email": "contact@damedsol.dev",
 		"name": "Damedsol",
@@ -9,15 +9,24 @@
 	},
 	"license": "CC-BY-4.0",
 	"type": "module",
+	"packageManager": "pnpm@12.31.0",
+	"volta": {
+		"node": "24.24.0",
+		"pnpm": "12.31.0"
+	},
 	"scripts": {
 		"dev": "vite",
 		"build": "tsc && vite build",
 		"preview": "vite preview",
 		"typecheck": "tsc --noEmit",
 		"lint": "pnpm exec oxlint . --fix && node scripts/check-filenames.mjs",
-		"check-filenames": "node scripts/check-filenames.mjs",
+		"lint:ci": "oxlint . && node scripts/check-filenames.mjs",
 		"format": "biome format --write .",
-		"prepare": "husky",
+		"format:check": "biome format src e2e",
+		"qa": "pnpm format:check && pnpm lint:ci && pnpm typecheck && pnpm test",
+		"secrets": "gitleaks detect --source . --redact",
+		"check-filenames": "node scripts/check-filenames.mjs",
+		"prepare": "sh .githooks/setup.sh",
 		"test": "vitest run",
 		"test:watch": "vitest",
 		"test:coverage": "vitest run --coverage",
@@ -55,6 +64,6 @@
 	"engineStrict": true,
 	"engines": {
 		"node": ">=24.0.0",
-		"pnpm": ">=11.0.0"
+		"pnpm": ">=12.31.0"
 	}
 }

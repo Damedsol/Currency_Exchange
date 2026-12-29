@@ -12,14 +12,23 @@ This is a modern currency conversion and exchange project ("currencyExchange") o
 - **Core Linter:** Oxlint (no ESLint).
 - **Formatter & Imports Organizer:** Biome (no Prettier).
 - **File Consistency Linter:** Custom `scripts/check-filenames.mjs` (Node, zero deps).
-- **Runtime Environment:** Node.js >= 24 and pnpm >= 11 (using pnpm catalogs/workspaces).
+- **Runtime Environment:** Node.js 24.24.0 LTS and pnpm 12.31.0 pinned via Volta (`engines`: node >= 24, pnpm >= 12.31.0; using pnpm catalogs/workspaces).
 
-## 🧠 Knowledge Management (.agents/context/)
+## 🧠 Knowledge Management (`.agents/` — canonical stack)
 
-1. **Mandatory Reading:** At the start of each session read the stable context and the change history — `.agents/context/project.md` (stack, architecture, decisions, non-negotiables) and `.agents/context/history.md` (recent changes + consolidated history). Read `.agents/checkpoint.yml` to detect an interrupted pipeline.
-2. **Continuous Updates:** After every commit or relevant change, `.agents/context/history.md` must be updated with new learnings, resolved issues, or workflow changes. Keep `.agents/context/project.md` stable (merge only).
-3. **Compression:** if `.agents/context/history.md` exceeds 200 lines, keep the last 3 records and consolidate the rest into a "Consolidated Learning History" paragraph. `project.md` is stable and is not compressed.
-4. **Registry & search:** the canonical stack/skill registry is `.agents/project_manifest.yaml`. Prefer targeted symbol/code search over reading whole files.
+1. **Mandatory Reading:** at the start of each session read `.agents/PROJECT.md`
+   (stable definition, glossary, commands, constraints) and `.agents/HISTORY.md`
+   (recent cycles and consolidated history).
+2. **Continuous Updates:** after every commit or relevant change, append the decision
+   and SHA/ID to `.agents/HISTORY.md` (≤200 lines; compact older entries when exceeded).
+   Keep `.agents/PROJECT.md` stable (merge only).
+3. **Canonical layout (`agents-spec`):** `.agents/` follows the closed whitelist
+   `PROJECT.md`, `HISTORY.md`, `cycles/`, `adr/ADR-<NNN>-<slug>.md`, `skills/<name>/SKILL.md`.
+   Check with `/projects/Gitea/IA/mcp/index-mcp/bin/agents-structure check <root>`
+   before mutating `.agents/`; current layout is recorded in `ADR-006` (supersedes `ADR-002`).
+4. **Gates:** `.githooks/setup.sh` activates `core.hooksPath=.githooks`; `pnpm qa`
+   groups format, lint, typecheck and tests; `pre-push` enforces `gitleaks`, `pnpm qa`
+   and `pnpm audit`. No CI/CD in GitHub.
 
 ## 🛠️ Editing & Quality Instructions (INSTRUCTIONS)
 - **Extend and Reuse:** Extend existing functions and reuse shared components and utilities before creating new files (KISS, SOLID, DRY).
