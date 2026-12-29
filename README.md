@@ -90,14 +90,14 @@ Make sure you have [Node.js](https://nodejs.org/) (v24.24.0 LTS via [Volta](http
 
 | Gate | Comando | Momento |
 | :--- | :--- | :--- |
-| Formato y lint rápido | `pnpm format:check` + `pnpm lint:ci` | pre-commit (staged, re-añade al índice) / CI |
-| Tipos y tests | `pnpm typecheck` + `pnpm test` | `pnpm qa` en pre-push / CI |
-| Secretos | `gitleaks protect --staged` / `gitleaks detect` | pre-commit si está instalado, obligatorio en pre-push y CI |
-| Auditoría | `pnpm audit` (full y `--prod`) | pre-push / CI |
+| Formato y lint rápido | `pnpm format:check` + `pnpm lint:ci` | pre-commit (staged, re-añade al índice) |
+| Tipos y tests | `pnpm typecheck` + `pnpm test` | `pnpm qa` en pre-push |
+| Secretos | `gitleaks protect --staged` / `gitleaks detect` | pre-commit si está instalado, obligatorio en pre-push |
+| Auditoría | `pnpm audit` (full y `--prod`) | pre-push |
 
-CI (`.github/workflows/qa.yml`) replica los mismos gates con actions pinneadas a SHA y
-`Renovate` (`renovate.json`) aplica actualizaciones semanales sin prereleases.
-`gitleaks` debe estar instalado en local para pushear.
+Los gates viven en `.githooks/` (no hay CI/CD en GitHub). `Renovate` (`renovate.json`)
+aplica actualizaciones semanales de npm sin prereleases y `gitleaks` debe estar
+instalado en local para pushear.
 
 ---
 

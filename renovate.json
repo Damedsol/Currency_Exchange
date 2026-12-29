@@ -9,11 +9,6 @@
 			"matchManagers": ["npm"],
 			"matchDepTypes": ["devDependencies"],
 			"groupName": "devDependencies"
-		},
-		{
-			"matchManagers": ["github-actions"],
-			"pinDigests": true,
-			"groupName": "actions"
 		}
 	]
 }
