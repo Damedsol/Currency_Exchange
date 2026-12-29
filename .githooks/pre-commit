@@ -1,0 +1,47 @@
+#!/usr/bin/env node
+// Gate rápido sobre staged: formato + Oxlint sin tipos, re-añadiendo al índice
+// cada fichero tocado por el formateador. El gate de tipos va en pre-push/CI.
+import { execFileSync } from 'node:child_process';
+
+const sh = (cmd, args = []) => execFileSync(cmd, args, { stdio: 'inherit' });
+const has = (cmd) => {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const staged = execFileSync('git', ['diff', '--cached', '--name-only', '--diff-filter=ACM'], {
+  encoding: 'utf8',
+})
+  .trim()
+  .split('\n')
+  .filter(Boolean);
+
+const isJs = (f) => /\.(ts|tsx|js|jsx|mjs|cjs)$/.test(f);
+const isFormatted = (f) => isJs(f) || /\.(json|css)$/.test(f);
+const formatFiles = staged.filter(isFormatted);
+
+if (formatFiles.length) {
+  try {
+    sh('pnpm', ['exec', 'biome', 'format', '--write', '--no-errors-on-unmatched', ...formatFiles]);
+    for (const f of formatFiles) sh('git', ['add', '--', f]);
+  } catch {
+    process.exitCode = 1;
+  }
+}
+
+const jsFiles = staged.filter(isJs);
+if (jsFiles.length) {
+  try {
+    sh('pnpm', ['exec', 'oxlint', '--fix', ...jsFiles]);
+    for (const f of jsFiles) sh('git', ['add', '--', f]);
+  } catch {
+    process.exitCode = 1;
+  }
+}
+
+if (has('gitleaks')) sh('gitleaks', ['protect', '--staged', '--redact']);
+else console.warn('gitleaks no instalado: gate obligatorio en pre-push y CI');

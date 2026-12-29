@@ -1,0 +1,14 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", ":ignoreUnstable", ":preserveSemverRanges"],
+	"schedule": ["before 5am on monday"],
+	"rangeStrategy": "bump",
+	"postUpdateOptions": ["pnpmDedupe"],
+	"packageRules": [
+		{
+			"matchManagers": ["npm"],
+			"matchDepTypes": ["devDependencies"],
+			"groupName": "devDependencies"
+		}
+	]
+}

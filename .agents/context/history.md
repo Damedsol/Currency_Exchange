@@ -6,6 +6,16 @@
 
 ## Recent Changes
 
+### 2026-12-29 — Adopcion de .githooks, CI y gates del stack
+
+- Rama `feature/adopt-stack-hooks-ci-gates` desde `develop` (sin ID de Linear); `core.hooksPath=.githooks` activo vía `sh .githooks/setup.sh` y `"prepare": "sh .githooks/setup.sh"`.
+- Migracion desde husky: eliminados `.husky/` y `.lintstagedrc.json`, conservada la dependencia `husky` en devDependencies (retirarla exige aprobacion de dependencias). Hooks adaptados a ESM (`type: module`): pre-commit formatea staged con Biome + Oxlint sin tipos y re-añade al indice; pre-push exige `gitleaks` y corre `pnpm qa` + `pnpm audit`; commit-msg combina regex canonica y commitlint.
+- `package.json` unifica `format:check` (`biome format src e2e`), `lint:ci` (`oxlint .` + check-filenames, sin `--type-aware` porque `oxlint-tsgolint` no esta instalado), `qa`, `secrets`; `oxlint --type-aware` queda documentado como no disponible sin nueva dependencia.
+- `renovate.json` semanal con `:ignoreUnstable` para npm, sin prereleases; sin CI/CD en GitHub por orden explicita del humano (el workflow `qa.yml` creado en `ac74ca1` se retira en este mismo ciclo).
+- `.gitleaksignore` con 6 fingerprints de fixtures sinteticos (`fca_live_test...`) tras instalar `gitleaks 8.30.1` en `~/.local/bin`. No hay SQL/migraciones en el repo: SQLFluff/Squawk no aplica.
+- Gates: pre-commit 0, commit-msg valido/invalido 0/1, pre-push 0, gitleaks detect 0, `pnpm qa` 0 (format:check, lint:ci, typecheck, 376/376 tests), `pnpm audit` 0, frozen lockfile 0. Entorno: shim de Volta 2.0.2 con `Exec format error`; gates ejecutados con pnpm 12.31.0 funcional antepuesto en PATH.
+- Commit: ac74ca1.
+
 ### 2026-12-29 — Security override floors for three dev advisories
 
 - Rama `feature/security-override-floors` desde `develop` (sin ID de Linear en el nombre); ADR-004 aplicado con floors acotados a su major en `pnpm-workspace.yaml`: `semver >=7.8.6 <8.0.0`, `parse5 >=8.1.1 <9.0.0`, `es-toolkit >=1.53.1 <2.0.0`.

@@ -1,0 +1,7 @@
+# Synthetic test fixtures (fca_live_test/second...), not real credentials.
+6413fbf9f6a47adfb110694bd5b7ff22c07e3ea0:src/hooks/useCurrencies.test.ts:generic-api-key:57
+a911e1335c8dd6bcf4ca4627cc38f0ecb295fe02:src/hooks/useCurrencies.test.ts:generic-api-key:56
+a680d2da224a053abc52927befc8c7e8b5efd68a:src/App.test.tsx:generic-api-key:19
+a680d2da224a053abc52927befc8c7e8b5efd68a:src/App.test.tsx:generic-api-key:92
+a67a212965cb3e4a5b7fe1cb4bdcf21e7361bac2:src/services/FreeCurrency.test.ts:generic-api-key:6
+933da4a3cdbc954705069d1444f6ebd1fd92fb64:src/hooks/useConversion.test.ts:generic-api-key:15

@@ -74,16 +74,30 @@ Make sure you have [Node.js](https://nodejs.org/) (v24.24.0 LTS via [Volta](http
    cp .env.example .env.development
    ```
 
-3. **Install Dependencies:**
+3. **Install Dependencies (also activates git hooks):**
    ```bash
-   pnpm install
+   pnpm install   # runs prepare -> sh .githooks/setup.sh (core.hooksPath=.githooks)
    ```
+   Manual activation after cloning: `sh .githooks/setup.sh`.
 
 4. **Start the Development Server:**
    ```bash
    pnpm dev
    ```
    Open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Gates y hooks
+
+| Gate | Comando | Momento |
+| :--- | :--- | :--- |
+| Formato y lint rápido | `pnpm format:check` + `pnpm lint:ci` | pre-commit (staged, re-añade al índice) |
+| Tipos y tests | `pnpm typecheck` + `pnpm test` | `pnpm qa` en pre-push |
+| Secretos | `gitleaks protect --staged` / `gitleaks detect` | pre-commit si está instalado, obligatorio en pre-push |
+| Auditoría | `pnpm audit` (full y `--prod`) | pre-push |
+
+Los gates viven en `.githooks/` (no hay CI/CD en GitHub). `Renovate` (`renovate.json`)
+aplica actualizaciones semanales de npm sin prereleases y `gitleaks` debe estar
+instalado en local para pushear.
 
 ---
 
