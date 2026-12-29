@@ -1,0 +1,22 @@
+#!/usr/bin/env node
+// Gates pesados: secretos obligatorios, pin de Volta, qa unificada y auditoría.
+import { execFileSync } from 'node:child_process';
+
+const sh = (cmd, args = []) => execFileSync(cmd, args, { stdio: 'inherit' });
+const has = (cmd) => {
+  try {
+    execFileSync('which', [cmd], { stdio: 'ignore' });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+if (!has('gitleaks')) {
+  console.error('gitleaks obligatorio: instálalo antes de pushear');
+  process.exit(1);
+}
+sh('gitleaks', ['detect', '--source', '.', '--redact']);
+sh('pnpm', ['exec', 'node', '-v']);
+sh('pnpm', ['qa']);
+sh('pnpm', ['audit']);

@@ -1,0 +1,26 @@
+name: qa
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Volta (Node LTS + pnpm última estable)
+        run: |
+          curl https://get.volta.sh | bash
+          echo "$HOME/.volta/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.volta/bin:$PATH"
+          volta install node@lts pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec node -v
+      - run: pnpm qa
+      - run: pnpm audit
+      - uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7
+      - name: Scaffold
+        run: test -x .githooks/setup.sh
