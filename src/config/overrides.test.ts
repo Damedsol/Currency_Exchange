@@ -22,6 +22,9 @@ const SECURITY_OVERRIDES = [
 	"postcss",
 	"undici",
 	"yaml",
+	"semver",
+	"parse5",
+	"es-toolkit",
 ] as const;
 
 /**
@@ -74,6 +77,9 @@ const ADVISORY_FLOORS: Record<string, string> = {
 	postcss: "8.5.18", // 2026-08 round (path traversal / parsing)
 	undici: "7.29.0", // 7 fixes from 2026-06 (SOCKS5 / WebSocket DoS / TLS)
 	nanoid: "3.3.18", // CWE-835 loop guard
+	semver: "7.8.6", // GHSA-rfgr-cjwv-66j6 ReDoS fixed in 7.8.6
+	parse5: "8.1.1", // GHSA-wp8c-jm64-5g84 DoS fixed in 8.1.1
+	"es-toolkit": "1.53.1", // GHSA-mc5p-3gj7-h877 template injection fixed in 1.53.1
 };
 
 /** `^X.Y.Z` or `>=X.Y.Z …` → the numeric floor of the range. */
