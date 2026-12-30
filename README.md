@@ -1,7 +1,7 @@
 # Currency Exchange 💱
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC_BY_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-2.5.0-blue.svg)](https://github.com/Damedsol/currencyExchange)
+[![Version](https://img.shields.io/badge/version-2.5.1-blue.svg)](https://github.com/Damedsol/currencyExchange)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![React](https://img.shields.io/badge/React-19.3.1-blue?logo=react)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.4.1-646CFF?logo=vite)](https://vitejs.dev/)
@@ -217,8 +217,9 @@ Our production [nginx.conf](nginx.conf) unifies performance and security policie
 
 ---
 
-## 📦 Release 2.5.0
+## 📦 Release 2.5.1
 
+- **Docker fix:** `.githooks/setup.sh` is copied into the dependency layer of `development` and `builder` so the `prepare` script succeeds during `pnpm install`.
 - **Toolchain:** Node 24.24.0 LTS and pnpm 12.31.0 pinned via Volta (`package.json`, lockfile).
 - **Supply chain:** major-bounded security override floors for `semver`, `parse5` and `es-toolkit`; `pnpm audit` (full and `--prod`) and OSV sweep at 0 advisories.
 - **Local gates:** `.githooks/` replaces Husky; `pnpm qa` groups format, lint, typecheck and tests (376 passing); `pre-push` enforces `gitleaks`, `pnpm qa` and `pnpm audit`. No CI/CD in GitHub.
