@@ -30,6 +30,9 @@ RUN mkdir -p /app/node_modules/.vite && chown -R node:node /app/node_modules/.vi
 # Copy package manifests as the node user
 COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 
+# Copy hook setup needed by the `prepare` lifecycle script during install
+COPY --chown=node:node .githooks/setup.sh .githooks/
+
 # Install dependencies using pnpm as the node user
 RUN pnpm install
 
@@ -63,6 +66,9 @@ ENV NODE_ENV=production
 
 # Copy package manifests as the node user
 COPY --chown=node:node package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+
+# Copy hook setup needed by the `prepare` lifecycle script during install
+COPY --chown=node:node .githooks/setup.sh .githooks/
 
 # Install dependencies using pnpm frozen lockfile for reproducibility
 RUN pnpm install --frozen-lockfile
