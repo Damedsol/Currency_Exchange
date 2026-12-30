@@ -2,7 +2,7 @@
 
 ## Identidad
 Repositorio: `/projects/Github/currencyExchange` · integración `develop` · producción `main` ·
-Linear `Currency Exchange` · licencia CC BY 4.0 · versión actual `2.5.0` (`package.json`).
+Linear `Currency Exchange` · licencia CC BY 4.0 · versión actual `2.5.1` (`package.json`).
 
 ## Mapa de `.agents/` (según agents-spec)
 - `PROJECT.md` · definición estable (este fichero).

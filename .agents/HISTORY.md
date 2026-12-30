@@ -5,6 +5,14 @@
 
 ## Cambios recientes
 
+### 2026-12-30 — Release 2.5.1 (patch)
+- `git flow release start/finish 2.5.1`: bump `package.json` 2.5.0 → 2.5.1 (`4c0edac`), tag `v2.5.1`, merges a `main` + `develop`; README badge y sección de release y `.agents/PROJECT.md` alineados.
+- Corrección incluida: `Dockerfile` copia `.githooks/setup.sh` en la capa de dependencias para que `prepare` funcione en los builds Docker; bundle `currency-exchange-2.5.1-images.tar` regenerado.
+
+### 2026-12-30 — Docker prepare fix y bundle 2.5.0
+- `Dockerfile`: copia `.githooks/setup.sh` antes de `pnpm install` en `development` y `builder` para que el script `prepare` funcione en la capa de dependencias.
+- Gates verdes: `qa` (376 tests), `build`, `audit` y `secrets`; imagen `currency-exchange:v2.5.0` verificada y exportada como `currency-exchange-2.5.0-images.tar`.
+
 ### 2026-12-29 — Release 2.5.0 (minor) y migración de `.agents/`
 - `git flow release start/finish 2.5.0`: bump `package.json` 2.4.2 → 2.5.0, tag `v2.5.0`, merges a `main` + `develop`, documentación alineada (README badge y tabla de stack, `AGENTS.md`, `.agents/PROJECT.md`).
 - Migración de `.agents/` a la whitelist canónica (`agents-spec`): `PROJECT.md`, `HISTORY.md`, `adr/ADR-001..006`, `cycles/`, `skills/`. Retirados `context/`, `docs/`, `.state/`, `checkpoint.yml` y `project_manifest.yaml`; ADR-006 sustituye ADR-002 (nueva estructura de memoria).
